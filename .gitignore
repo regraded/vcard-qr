@@ -1,0 +1,17 @@
+# Generated output & test data
+qr/
+*.png
+*.svg
+*.csv
+!example.csv
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+
+# macOS
+.DS_Store
