@@ -8,6 +8,7 @@ they drop into a fixed slot in a down stream design template.
 ```
 BEGIN:VCARD
 VERSION:4.0
+N:Hopper;Grace;;;
 FN:Grace Hopper
 ORG:Example College
 TITLE:Head of Computing
@@ -60,8 +61,8 @@ See [`example.csv`](example.csv).
 
 | Column | vCard property | Required |
 |---|---|---|
-| `First name` | `FN` | yes |
-| `Last name` | `FN` | yes |
+| `First name` | `N`, `FN` | yes |
+| `Last name` | `N`, `FN` | yes |
 | `Company` | `ORG` | no, falls back to `--company` |
 | `Job title` | `TITLE` | no |
 | `Email Address` | `EMAIL` | no |

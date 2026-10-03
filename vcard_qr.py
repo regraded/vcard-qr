@@ -78,19 +78,34 @@ def map_csv_row(row: dict, default_company: str = "") -> dict:
     return data
 
 
+def vcard_escape(value: str) -> str:
+    """Escape a vCard text value (RFC 6350 3.4): backslash, comma, semicolon."""
+    return (value.replace('\\', '\\\\')
+                 .replace(',', '\\,')
+                 .replace(';', '\\;'))
+
+
 def generate_vcard(data: dict) -> str:
-    """vCard v4.0 without ADR/URL, to keep the QR low-density."""
+    """vCard v4.0 without ADR/URL, to keep the QR low-density.
+
+    Both N and FN are written. Contacts apps populate the First/Last name
+    fields from the structured N property; FN alone only sets the display
+    name, which on iOS leaves First/Last empty (initials still show).
+    """
+    first = vcard_escape(data['firstName'])
+    last = vcard_escape(data['lastName'])
     lines = [
         "BEGIN:VCARD",
         "VERSION:4.0",
-        f"FN:{data['firstName']} {data['lastName']}",
+        f"N:{last};{first};;;",
+        f"FN:{first} {last}",
     ]
 
     if data.get('company'):
-        lines.append(f"ORG:{data['company']}")
+        lines.append(f"ORG:{vcard_escape(data['company'])}")
 
     if data.get('role'):
-        lines.append(f"TITLE:{data['role']}")
+        lines.append(f"TITLE:{vcard_escape(data['role'])}")
 
     if data.get('email'):
         lines.append(f"EMAIL:{data['email']}")
